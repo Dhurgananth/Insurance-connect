@@ -1,0 +1,893 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111313">
+
+    <title>Dashboard | InsureConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=5">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="site-header">
+
+    <a class="brand" href="{% url 'dashboard' %}">
+        <span class="brand-mark">
+            <i class="fa-solid fa-shield-heart"></i>
+        </span>
+
+        <span class="brand-name">
+            Insure<span>Connect</span>
+            <small>Your Security. Our Priority.</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="main-nav" id="navLinks">
+        <a class="active" href="{% url 'dashboard' %}">Home</a>
+        <a href="#schemes">Schemes</a>
+        <a href="{% url 'learn' %}">Learn</a>
+        <a href="{% url 'updates' %}">Updates</a>
+        <a href="{% url 'fraud_awareness' %}">Fraud Awareness</a>
+    </nav>
+
+    <div class="header-actions">
+
+        {% if user.is_staff %}
+        <a class="manage-link" href="{% url 'insurance_list' %}">
+            <i class="fa-solid fa-sliders"></i> Manage
+        </a>
+        {% endif %}
+
+        
+<a class="profile-icon"
+   href="{% url 'profile' %}"
+   aria-label="My Profile">
+
+    {% if user.is_authenticated and user.profile.profile_image %}
+
+        <!-- Display uploaded profile picture -->
+        <img
+            src="{{ user.profile.profile_image.url }}"
+            alt="Profile Picture"
+            class="navbar-profile-image"
+        >
+
+    {% elif user.is_authenticated and not user.is_staff %}
+
+        <!-- Default anime avatar for customers -->
+        <img
+            src="{% static 'images/avatars/chibi_avatar_1.png' %}"
+            alt="Default Anime Avatar"
+            class="navbar-profile-image"
+        >
+
+    {% else %}
+
+        <!-- Default icon for admin without a picture -->
+        <i class="fa-regular fa-user"></i>
+
+    {% endif %}
+
+</a>
+
+        <a class="logout-link" href="{% url 'logout' %}">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner">
+
+        <div class="hero-copy">
+
+            <span class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                INSURANCE, MADE EASIER
+            </span>
+
+            <h1>
+                PROTECT WHAT
+                <br>
+                <span>MATTERS MOST.</span>
+            </h1>
+
+            <p>
+                Welcome{% if user.first_name %}, {{ user.first_name }}{% endif %}.
+                Discover insurance schemes, understand your options
+                and make confident decisions for the people and
+                things you value.
+            </p>
+
+            <div class="hero-actions">
+
+                <a class="button button-gold" href="#schemes">
+                    Explore schemes
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a class="button button-outline" href="{% url 'learn' %}">
+                    Learn the basics
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                <i class="fa-solid fa-circle-check"></i>
+                Clear information
+
+                <span></span>
+
+                <i class="fa-solid fa-circle-check"></i>
+                Official-source guidance
+            </div>
+
+        </div>
+
+
+        <div class="hero-side">
+
+            <div class="hero-side-label">
+                YOUR COVERAGE JOURNEY
+            </div>
+
+            <div class="hero-side-number">
+                01 <span>/ EXPLORE</span>
+            </div>
+
+            <p>
+                Start with the protection that fits your life.
+            </p>
+
+            <div class="hero-side-line"></div>
+
+            <div class="hero-side-bottom">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Explore. Understand. Verify.</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-bottom">
+        <span>INSURECONNECT</span>
+        <span>PROTECTION STARTS WITH INFORMATION</span>
+        <span>01 — 06</span>
+    </div>
+
+</section>
+
+
+<!-- QUICK LINKS -->
+<section class="quick-strip">
+
+    <a href="#schemes">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Explore categories</span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <a href="{% url 'learn' %}">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Insurance guide</span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <a href="{% url 'updates' %}">
+        <i class="fa-regular fa-newspaper"></i>
+        <span>Latest updates</span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <a href="{% url 'fraud_awareness' %}">
+        <i class="fa-solid fa-user-shield"></i>
+        <span>Stay protected</span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+</section>
+
+
+<!-- INSURANCE CATEGORIES -->
+<section class="section categories-section" id="schemes">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-kicker">
+                FIND THE RIGHT COVER
+            </span>
+
+            <h2>Explore insurance categories</h2>
+
+            <p>
+                Browse the essentials and learn what each type
+                of protection can offer.
+            </p>
+        </div>
+
+        <a class="plain-link" href="#insuranceFinder">
+            Find your category
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+    <div class="category-grid" id="categoryGrid">
+
+        <!-- HEALTH -->
+        <a class="category-card"
+           data-category="health"
+           data-keywords="medical hospital treatment health family doctor expenses"
+           href="{% url 'insurance_category' 'health' %}">
+
+            <img
+                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85"
+                alt="Healthcare professional speaking with a patient"
+                loading="lazy">
+
+            <span class="card-shade"></span>
+
+            <span class="category-number">01 / HEALTH</span>
+
+            <span class="category-content">
+                <h3>Health Insurance</h3>
+                <p>Medical care, hospitalisation and treatment costs.</p>
+
+                <span class="card-cta">
+                    Explore category
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </span>
+
+        </a>
+
+
+        <!-- LIFE -->
+        <a class="category-card"
+           data-category="life"
+           data-keywords="life family term financial protection beneficiaries future"
+           href="{% url 'insurance_category' 'life' %}">
+
+            <img
+                src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85"
+                alt="Family spending time together outdoors"
+                loading="lazy">
+
+            <span class="card-shade"></span>
+
+            <span class="category-number">02 / LIFE</span>
+
+            <span class="category-content">
+                <h3>Life Insurance</h3>
+                <p>Financial security for the people you love.</p>
+
+                <span class="card-cta">
+                    Explore category
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </span>
+
+        </a>
+
+
+        <!-- VEHICLE -->
+        <a class="category-card"
+           data-category="vehicle"
+           data-keywords="vehicle car bike motor accident road"
+           href="{% url 'insurance_category' 'vehicle' %}">
+
+            <img
+                src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85"
+                alt="Modern car on the road"
+                loading="lazy">
+
+            <span class="card-shade"></span>
+
+            <span class="category-number">03 / MOTOR</span>
+
+            <span class="category-content">
+                <h3>Vehicle Insurance</h3>
+                <p>Cover for your car, bike and road journeys.</p>
+
+                <span class="card-cta">
+                    Explore category
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </span>
+
+        </a>
+
+
+        <!-- AGRICULTURE -->
+        <a class="category-card"
+           data-category="agriculture"
+           data-keywords="agriculture farmer crop farming rural monsoon yield"
+           href="{% url 'insurance_category' 'agriculture' %}">
+
+            <img
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85"
+                alt="Green agricultural fields"
+                loading="lazy">
+
+            <span class="card-shade"></span>
+
+            <span class="category-number">04 / AGRICULTURE</span>
+
+            <span class="category-content">
+                <h3>Agriculture Insurance</h3>
+                <p>Understand crop risks and farmer protection.</p>
+
+                <span class="card-cta">
+                    Explore category
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </span>
+
+        </a>
+
+
+        <!-- PROPERTY -->
+        <a class="category-card"
+           data-category="property"
+           data-keywords="property home house building fire damage belongings"
+           href="{% url 'insurance_category' 'property' %}">
+
+            <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
+                alt="Modern family home"
+                loading="lazy">
+
+            <span class="card-shade"></span>
+
+            <span class="category-number">05 / PROPERTY</span>
+
+            <span class="category-content">
+                <h3>Property Insurance</h3>
+                <p>Protection for your home and belongings.</p>
+
+                <span class="card-cta">
+                    Explore category
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </span>
+
+        </a>
+
+
+        <!-- TRAVEL -->
+        <a class="category-card"
+           data-category="travel"
+           data-keywords="travel trip flight journey emergency overseas baggage"
+           href="{% url 'insurance_category' 'travel' %}">
+
+            <img
+                src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=85"
+                alt="Travel suitcase and travel essentials"
+                loading="lazy">
+
+            <span class="card-shade"></span>
+
+            <span class="category-number">06 / TRAVEL</span>
+
+            <span class="category-content">
+                <h3>Travel Insurance</h3>
+                <p>Support for unexpected events during trips.</p>
+
+                <span class="card-cta">
+                    Explore category
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH SECTION -->
+<section class="finder-section" id="insuranceFinder">
+
+    <div class="finder-copy">
+
+        <span class="section-kicker">QUICK DISCOVERY</span>
+
+        <h2>What would you like to protect?</h2>
+
+        <p>
+            Search a topic or choose a category to get started.
+        </p>
+
+    </div>
+
+
+    <form class="finder-form" id="finderForm">
+
+        <label class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                id="insuranceSearch"
+                type="search"
+                placeholder="Search health, family, vehicle..."
+                autocomplete="off">
+
+        </label>
+
+
+        <select id="insuranceCategory" aria-label="Choose insurance category">
+
+            <option value="all">All categories</option>
+            <option value="health">Health Insurance</option>
+            <option value="life">Life Insurance</option>
+            <option value="vehicle">Vehicle Insurance</option>
+            <option value="agriculture">Agriculture Insurance</option>
+            <option value="property">Property Insurance</option>
+            <option value="travel">Travel Insurance</option>
+
+        </select>
+
+
+        <button class="button button-dark" type="submit">
+            Search
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <p id="searchMessage" role="status" aria-live="polite"></p>
+
+    </form>
+
+</section>
+
+
+<!-- FEATURED SCHEMES -->
+{% if schemes %}
+
+<section class="section featured-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-kicker">SCHEME DIRECTORY</span>
+            <h2>Featured insurance schemes</h2>
+            <p>Explore schemes currently available on InsureConnect.</p>
+        </div>
+
+        {% if user.is_staff %}
+        <a class="plain-link" href="{% url 'insurance_list' %}">
+            Manage schemes
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        {% endif %}
+
+    </div>
+
+
+    <div class="scheme-grid">
+
+        {% for scheme in page_obj %}
+
+        <article class="scheme-card">
+
+            <span class="scheme-category">
+                {{ scheme.get_category_display }}
+            </span>
+
+            <h3>{{ scheme.name }}</h3>
+
+            <p>{{ scheme.description|truncatewords:22 }}</p>
+
+            <div class="scheme-provider">
+                <i class="fa-solid fa-building-shield"></i>
+                {{ scheme.provider }}
+            </div>
+
+            <a href="{% url 'insurance_category' scheme.category %}"
+               class="plain-link">
+
+                Explore category
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+<!-- PAGINATION -->
+{% if page_obj.paginator.num_pages > 1 %}
+
+<div class="scheme-pagination">
+
+    <div class="pagination-info">
+        Showing {{ page_obj.start_index }} -
+        {{ page_obj.end_index }}
+        of {{ page_obj.paginator.count }} schemes
+    </div>
+
+    <div class="pagination-controls">
+
+        {% if page_obj.has_previous %}
+            <a href="?page=1" class="pagination-btn">
+                <i class="fa-solid fa-angles-left"></i>
+                First
+            </a>
+
+            <a href="?page={{ page_obj.previous_page_number }}"
+               class="pagination-btn">
+                Previous
+            </a>
+        {% else %}
+            <span class="pagination-btn disabled">First</span>
+            <span class="pagination-btn disabled">Previous</span>
+        {% endif %}
+
+        <span class="pagination-current">
+            Page {{ page_obj.number }}
+            of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}"
+               class="pagination-btn">
+                Next
+            </a>
+
+            <a href="?page={{ page_obj.paginator.num_pages }}"
+               class="pagination-btn">
+                Last
+                <i class="fa-solid fa-angles-right"></i>
+            </a>
+        {% else %}
+            <span class="pagination-btn disabled">Next</span>
+            <span class="pagination-btn disabled">Last</span>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+</section>
+
+{% endif %}
+
+
+<!-- LEARNING BANNER -->
+<section class="learn-banner">
+
+    <div class="learn-banner-image"></div>
+
+    <div class="learn-banner-content">
+
+        <span class="section-kicker">
+            KNOW BEFORE YOU CHOOSE
+        </span>
+
+        <h2>
+            Make sense of insurance,
+            <br>
+            one step at a time.
+        </h2>
+
+        <p>
+            Understand premiums, coverage, exclusions and claims
+            with simple learning resources.
+        </p>
+
+        <a class="button button-gold" href="{% url 'learn' %}">
+            Explore learning hub
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FRAUD AWARENESS -->
+<section class="safety-section">
+
+    <div class="safety-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+    </div>
+
+    <div class="safety-copy">
+
+        <span class="section-kicker">CONSUMER SAFETY</span>
+
+        <h2>Pause. Check. Verify.</h2>
+
+        <p>
+            Be cautious of unexpected payment requests,
+            suspicious links and guaranteed-return promises.
+            Always verify information through official channels.
+        </p>
+
+    </div>
+
+    <a class="button button-dark" href="{% url 'fraud_awareness' %}">
+        Fraud awareness
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+
+            <a class="brand" href="{% url 'dashboard' %}">
+
+                <span class="brand-mark">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </span>
+
+                <span class="brand-name">
+                    Insure<span>Connect</span>
+                    <small>Your Security. Our Priority.</small>
+                </span>
+
+            </a>
+
+            <p>
+                Helping people understand insurance through
+                accessible information and official-source guidance.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Explore</h4>
+
+            <a href="#schemes">Categories</a>
+            <a href="#insuranceFinder">Find insurance</a>
+            <a href="{% url 'updates' %}">Updates</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Learn</h4>
+
+            <a href="{% url 'learn' %}">Insurance basics</a>
+            <a href="{% url 'fraud_awareness' %}">Fraud awareness</a>
+
+            <a href="https://irdai.gov.in/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                IRDAI official website
+
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Your account</h4>
+
+            <a href="{% url 'profile' %}">My profile</a>
+            <a href="{% url 'logout' %}">Logout</a>
+
+            {% if user.is_staff %}
+            <a href="{% url 'insurance_list' %}">Manage schemes</a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 InsureConnect. For educational and informational purposes.
+        </span>
+
+        <span>
+            Always verify policy details with official providers.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const searchInput = document.getElementById("insuranceSearch");
+    const categorySelect = document.getElementById("insuranceCategory");
+
+    const cards = [
+        ...document.querySelectorAll(".category-card")
+    ];
+
+    const form = document.getElementById("finderForm");
+
+    const message = document.getElementById("searchMessage");
+
+    const menuToggle = document.getElementById("menuToggle");
+
+    const navLinks = document.getElementById("navLinks");
+
+
+    function filterCards() {
+
+        const query = searchInput.value.trim().toLowerCase();
+
+        const selected = categorySelect.value;
+
+        let count = 0;
+
+        cards.forEach(card => {
+
+            const content = (
+                card.innerText + " " +
+                (card.dataset.keywords || "")
+            ).toLowerCase();
+
+            const visible =
+                content.includes(query) &&
+                (
+                    selected === "all" ||
+                    card.dataset.category === selected
+                );
+
+            card.hidden = !visible;
+
+            if (visible) count++;
+
+        });
+
+
+        message.textContent = count === 0
+            ? "No matching categories found. Try another search."
+            : (
+                query || selected !== "all"
+                    ? `${count} matching categor${count === 1 ? "y" : "ies"} found.`
+                    : ""
+            );
+
+    }
+
+
+    searchInput.addEventListener("input", filterCards);
+
+    categorySelect.addEventListener("change", filterCards);
+
+
+    form.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const query = searchInput.value.trim().toLowerCase();
+
+        const selected = categorySelect.value;
+
+        const matches = cards.filter(card => {
+
+            const content = (
+                card.innerText + " " +
+                (card.dataset.keywords || "")
+            ).toLowerCase();
+
+            return (
+                content.includes(query) &&
+                (
+                    selected === "all" ||
+                    card.dataset.category === selected
+                )
+            );
+
+        });
+
+
+        if (matches.length === 1) {
+
+            window.location.href = matches[0].href;
+
+        } else if (matches.length > 1) {
+
+            message.textContent =
+                "Several categories match. Choose a category or refine your search.";
+
+            document.getElementById("schemes").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        } else {
+
+            message.textContent =
+                "No matching category found. Try another search.";
+
+        }
+
+    });
+
+
+    menuToggle.addEventListener("click", () => {
+
+        const open = navLinks.classList.toggle("nav-open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(open)
+        );
+
+        menuToggle.innerHTML = open
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+
+    });
+
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navLinks.classList.remove("nav-open");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.innerHTML =
+                '<i class="fa-solid fa-bars"></i>';
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

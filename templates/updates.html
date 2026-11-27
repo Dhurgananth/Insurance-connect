@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Updates | InsureConnect</title>
+    <link rel="stylesheet" href="{% static 'css/portal-pages.css' %}">
+</head>
+<body>
+
+<header class="portal-header">
+    <div class="header-inner">
+        <a class="brand" href="/dashboard/">
+            InsureConnect
+            <small>Insurance Information and Awareness Portal</small>
+        </a>
+        <nav class="portal-nav">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/profile/">My Profile</a>
+            <a href="/learn/">Learn</a>
+            <a href="/logout/">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-container">
+    <div class="breadcrumb">
+        <a href="/dashboard/">Home</a> / Insurance Updates
+    </div>
+
+    <section class="page-heading">
+        <h1>Insurance Updates and Resources</h1>
+        <p>Find useful reminders and official websites for checking insurance information.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Important Reminders</h2>
+
+        <article class="info-card" style="margin-bottom:16px;">
+            <span class="tag">Policy Management</span>
+            <h3>Check Your Policy Renewal Date</h3>
+            <p>
+                Review your policy's expiry date, renewal conditions, premium,
+                and coverage before renewing.
+            </p>
+        </article>
+
+        <article class="info-card" style="margin-bottom:16px;">
+            <span class="tag">Consumer Awareness</span>
+            <h3>Verify Insurance Communications</h3>
+            <p>
+                Confirm unexpected calls, emails, payment requests, or policy
+                offers using the insurer's independently verified official contact details.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <span class="tag">Claims</span>
+            <h3>Keep Claim Documents Ready</h3>
+            <p>
+                Check your policy for required claim forms, bills, receipts,
+                reports, deadlines, and submission procedures.
+            </p>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2>Official Information Sources</h2>
+        <p>Use these websites to look for official information and announcements.</p>
+
+        <div class="card-grid">
+            <article class="info-card">
+                <h3>IRDAI</h3>
+                <p>
+                    The Insurance Regulatory and Development Authority of India
+                    provides regulatory and consumer information.
+                </p>
+                <p>
+                    <a class="btn" href="https://irdai.gov.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Visit IRDAI
+                    </a>
+                </p>
+            </article>
+
+            <article class="info-card">
+                <h3>National Government Portal</h3>
+                <p>
+                    Explore government services, departments, and public
+                    information through the national portal.
+                </p>
+                <p>
+                    <a class="btn" href="https://www.india.gov.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Visit India.gov.in
+                    </a>
+                </p>
+            </article>
+
+            <article class="info-card">
+                <h3>National Consumer Helpline</h3>
+                <p>
+                    Find consumer grievance guidance and the currently available
+                    complaint channels.
+                </p>
+                <p>
+                    <a class="btn" href="https://consumerhelpline.gov.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Visit Consumer Helpline
+                    </a>
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <div class="notice">
+        This page does not automatically fetch live news. Verify dates, scheme
+        eligibility, and announcements directly on the relevant official website.
+    </div>
+
+    <a class="btn" href="/dashboard/">Back to Dashboard</a>
+</main>
+
+<footer class="portal-footer">
+    <p>InsureConnect — Insurance Information Portal</p>
+    <p>Always verify important information with the responsible official source.</p>
+</footer>
+
+</body>
+</html>

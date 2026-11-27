@@ -1,21 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
 
-# Python virtual environments
+# Virtual environments
 venv/
-backend/venv/
+**/venv/
 .venv/
 env/
 
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Django
-*.log
+# Django database and generated files
 db.sqlite3
+**/db.sqlite3
 staticfiles/
 media/
 
-# Environment variables and secrets
+# Secrets
 .env
 .env.*
 !.env.example
@@ -23,7 +23,9 @@ media/
 # IDE
 .vscode/
 .idea/
+# Temporary Git backup
+.git-empty-backup/
 
-# OS
-.DS_Store
-Thumbs.db
+# Backend virtual environment
+backend/venv/
+backend/db.sqlite3

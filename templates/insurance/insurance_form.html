@@ -1,0 +1,298 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10251d">
+
+    <title>
+        {% if form.instance.pk %}Edit Scheme{% else %}Add Scheme{% endif %}
+        | InsureConnect
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/insurance_schemes.css' %}?v=2">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- NAVIGATION -->
+    <header class="topbar">
+
+        <a href="{% url 'dashboard' %}" class="brand">
+            <span class="brand-symbol">i<span>.</span></span>
+            <span class="brand-name">
+                <strong>InsureConnect</strong>
+                <small>INSURANCE, MADE CLEAR</small>
+            </span>
+        </a>
+
+        <nav class="top-nav">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'insurance_list' %}" class="active">Insurance schemes</a>
+            <a href="/profile/">Profile</a>
+        </nav>
+
+        <a href="{% url 'insurance_list' %}" class="nav-back">
+            ← All schemes
+        </a>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="form-hero">
+
+        <div class="form-hero-overlay"></div>
+
+        <div class="form-hero-content">
+
+            <span class="form-hero-label">
+                INSURECONNECT / SCHEME MANAGEMENT
+            </span>
+
+            <h1>
+                {% if form.instance.pk %}
+                    Refine the details.<br>
+                    <em>Keep it accurate.</em>
+                {% else %}
+                    Every detail<br>
+                    <em>matters.</em>
+                {% endif %}
+            </h1>
+
+            <p>
+                {% if form.instance.pk %}
+                    Review and update the insurance scheme information
+                    to keep your directory accurate.
+                {% else %}
+                    Add a new insurance scheme to your directory
+                    and make reliable information easier to access.
+                {% endif %}
+            </p>
+
+        </div>
+
+        <div class="form-hero-index">
+            <span>02</span>
+            <span>SCHEME DETAILS</span>
+        </div>
+
+    </section>
+
+    <!-- FORM CONTENT -->
+    <main class="form-main">
+
+        <!-- BREADCRUMB -->
+        <div class="form-breadcrumb">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <span>/</span>
+            <a href="{% url 'insurance_list' %}">Insurance schemes</a>
+            <span>/</span>
+            <strong>
+                {% if form.instance.pk %}Edit scheme{% else %}Add scheme{% endif %}
+            </strong>
+        </div>
+
+        <div class="form-layout">
+
+            <!-- LEFT INFORMATION PANEL -->
+            <aside class="form-aside">
+
+                <span class="form-section-label">ADMIN WORKSPACE</span>
+
+                <h2>
+                    {% if form.instance.pk %}
+                        Update your
+                        <em>scheme.</em>
+                    {% else %}
+                        Build your
+                        <em>directory.</em>
+                    {% endif %}
+                </h2>
+
+                <p>
+                    Keep insurance details clear, complete and accurate.
+                    Well-maintained information helps users understand
+                    the available schemes.
+                </p>
+
+                <div class="aside-divider"></div>
+
+                <div class="form-tip">
+                    <span class="tip-icon">✓</span>
+                    <div>
+                        <strong>Accuracy matters</strong>
+                        <p>Verify the provider and policy information before saving.</p>
+                    </div>
+                </div>
+
+                <div class="form-tip">
+                    <span class="tip-icon">◇</span>
+                    <div>
+                        <strong>Use clear descriptions</strong>
+                        <p>Help users understand what each scheme offers.</p>
+                    </div>
+                </div>
+
+                <div class="form-tip">
+                    <span class="tip-icon">↗</span>
+                    <div>
+                        <strong>Keep information updated</strong>
+                        <p>Review your scheme details regularly.</p>
+                    </div>
+                </div>
+
+                <div class="aside-note">
+                    <span>INSURECONNECT PRINCIPLE</span>
+                    <strong>Clear information builds confidence.</strong>
+                </div>
+
+            </aside>
+
+            <!-- FORM CARD -->
+            <section class="scheme-form-card">
+
+                <div class="form-card-heading">
+
+                    <div>
+                        <span class="form-section-label">
+                            SCHEME INFORMATION
+                        </span>
+
+                        <h2>
+                            {% if form.instance.pk %}
+                                Edit scheme
+                            {% else %}
+                                Add new scheme
+                            {% endif %}
+                        </h2>
+
+                        <p>Complete the fields below to continue.</p>
+                    </div>
+
+                    <div class="form-card-icon">✦</div>
+
+                </div>
+
+                <!-- DJANGO MESSAGES -->
+                {% if messages %}
+                    <div class="form-messages">
+                        {% for message in messages %}
+                            <div class="form-success-message">
+                                <span>✓</span>
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- FORM -->
+                <form method="post" class="scheme-form" novalidate>
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="form-error-box">
+                            <strong>Please check the following:</strong>
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="form-fields-grid">
+
+                        {% for field in form %}
+
+                            <div class="form-field {% if field.errors %}has-error{% endif %}">
+
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+                                        <span class="required-star">*</span>
+                                    {% endif %}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <small class="field-help">
+                                        {{ field.help_text }}
+                                    </small>
+                                {% endif %}
+
+                                {% for error in field.errors %}
+                                    <small class="field-error">
+                                        {{ error }}
+                                    </small>
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="form-required-note">
+                        <span>*</span>
+                        Required fields must be completed.
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="form-actions">
+
+                        <button class="form-submit-button" type="submit">
+                            {% if form.instance.pk %}
+                                Save Changes <span>↗</span>
+                            {% else %}
+                                Create Scheme <span>↗</span>
+                            {% endif %}
+                        </button>
+
+                        <a href="{% url 'insurance_list' %}" class="form-cancel-button">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <!-- BOTTOM MESSAGE -->
+        <div class="form-bottom-message">
+            <span>i</span>
+            <p>
+                <strong>Before you save:</strong>
+                Double-check all scheme details and ensure the information
+                is correct and up to date.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="{% url 'dashboard' %}" class="footer-brand">
+            INSURECONNECT<span>.</span>
+        </a>
+
+        <p>Insurance information, organized with clarity.</p>
+
+        <span>© {% now "Y" %} InsureConnect</span>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

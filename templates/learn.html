@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Insurance | InsureConnect</title>
+    <link rel="stylesheet" href="{% static 'css/portal-pages.css' %}">
+</head>
+<body>
+
+<header class="portal-header">
+    <div class="header-inner">
+        <a class="brand" href="/dashboard/">
+            InsureConnect
+            <small>Insurance Information and Awareness Portal</small>
+        </a>
+        <nav class="portal-nav">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/profile/">My Profile</a>
+            <a href="/updates/">Updates</a>
+            <a href="/logout/">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-container">
+    <div class="breadcrumb">
+        <a href="/dashboard/">Home</a> / Learn Insurance
+    </div>
+
+    <section class="page-heading">
+        <h1>Learn About Insurance</h1>
+        <p>Understand common insurance terms, types of coverage, and the claims process.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Insurance Basics</h2>
+        <p>
+            Insurance is a contract in which an insurer provides specified financial
+            protection against covered risks in exchange for a premium. Coverage,
+            exclusions, limits, and conditions depend on the policy.
+        </p>
+    </section>
+
+    <section class="card-grid">
+        <article class="info-card">
+            <span class="tag">Module 1</span>
+            <h3>What Is a Premium?</h3>
+            <p>
+                A premium is the amount paid to maintain an insurance policy.
+                Its amount depends on factors such as the type of policy,
+                coverage, and insurer's terms.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <span class="tag">Module 2</span>
+            <h3>Coverage and Exclusions</h3>
+            <p>
+                Coverage describes what the policy protects. Exclusions describe
+                situations or losses that the policy does not cover.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <span class="tag">Module 3</span>
+            <h3>Sum Insured</h3>
+            <p>
+                The sum insured is the stated coverage amount under a policy.
+                The amount payable for a claim may be subject to limits,
+                deductibles, exclusions, and other terms.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <span class="tag">Module 4</span>
+            <h3>Deductibles and Co-payment</h3>
+            <p>
+                A deductible is an amount you may have to pay before insurance
+                pays the covered balance. Co-payment means sharing a specified
+                portion of eligible costs.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <span class="tag">Module 5</span>
+            <h3>How Claims Work</h3>
+            <p>
+                Notify the insurer, submit the required forms and supporting
+                documents, respond to requests, and track the claim using
+                the insurer's official process.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <span class="tag">Module 6</span>
+            <h3>Compare Policies</h3>
+            <p>
+                Compare benefits, exclusions, waiting periods, claim procedures,
+                renewal terms, and total costs instead of choosing only by price.
+            </p>
+        </article>
+    </section>
+
+    <section class="panel" style="margin-top:24px;">
+        <h2>Explore Insurance Categories</h2>
+        <div class="card-grid">
+            <a class="info-card" href="/insurance/health/">
+                <h3>Health Insurance</h3>
+                <p>Learn about medical expenses and policy limits.</p>
+            </a>
+
+            <a class="info-card" href="/insurance/life/">
+                <h3>Life Insurance</h3>
+                <p>Understand life cover and policy benefits.</p>
+            </a>
+
+            <a class="info-card" href="/insurance/vehicle/">
+                <h3>Vehicle Insurance</h3>
+                <p>Explore motor insurance and claim basics.</p>
+            </a>
+        </div>
+    </section>
+
+    <div class="notice">
+        Always read the policy wording and schedule. Actual benefits and claim
+        eligibility depend on the terms of the policy you purchase.
+    </div>
+
+    <a class="btn" href="/dashboard/">Back to Dashboard</a>
+</main>
+
+<footer class="portal-footer">
+    <p>InsureConnect — Insurance Information Portal</p>
+    <p>Educational content only. Refer to official policy documents for exact terms.</p>
+</footer>
+
+</body>
+</html>

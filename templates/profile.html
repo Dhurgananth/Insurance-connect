@@ -1,0 +1,595 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | InsureConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/portal-pages.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}?v=10">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="portal-header">
+    <div class="header-inner">
+
+        <a class="brand" href="/dashboard/">
+            InsureConnect
+            <small>Insurance Information and Awareness Portal</small>
+        </a>
+
+        <nav class="portal-nav">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/learn/">Learn</a>
+            <a href="/updates/">Updates</a>
+            <a href="/logout/">Logout</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<main class="page-container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a href="/dashboard/">Home</a>
+        <span>/</span>
+        My Profile
+    </div>
+
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+
+        <div>
+            <span class="profile-eyebrow">CUSTOMER ACCOUNT</span>
+
+            <h1>My Profile</h1>
+
+            <p>
+                Manage your personal information, profile picture
+                and account preferences.
+            </p>
+        </div>
+
+        <a href="/dashboard/" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </section>
+
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="profile-message">
+                <span>✓</span>
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- PROFILE HERO -->
+    <section class="profile-hero">
+
+        <div class="hero-decoration"></div>
+
+        <div class="hero-content">
+
+            <div class="hero-avatar">
+
+                {% if user_profile.profile_image %}
+
+                    <img
+                        src="{{ user_profile.profile_image.url }}"
+                        alt="Profile Picture"
+                        class="profile-avatar"
+                        id="imagePreview"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="{% static 'images/avatars/chibi_avatar_1.png' %}"
+                        alt="Default Profile Picture"
+                        class="profile-avatar"
+                        id="imagePreview"
+                    >
+
+                {% endif %}
+
+                <span class="online-indicator"></span>
+
+            </div>
+
+
+            <div class="hero-user-details">
+
+                <span class="hero-welcome">WELCOME TO INSURECONNECT</span>
+
+                <h2>
+                    {{ user.get_full_name|default:user.username }}
+                </h2>
+
+                <p>{{ user.email }}</p>
+
+                <div class="hero-tags">
+                    <span class="hero-tag">✓ Active Account</span>
+                    <span class="hero-tag">Customer Profile</span>
+                </div>
+
+            </div>
+
+
+            <div class="hero-account">
+
+                <span>ACCOUNT ID</span>
+
+                <strong>#{{ user.id }}</strong>
+
+                <small>InsureConnect Member</small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN PROFILE GRID -->
+    <div class="profile-layout">
+
+
+        <!-- LEFT COLUMN -->
+        <div class="profile-left">
+
+
+            <!-- PROFILE PICTURE -->
+            <section class="profile-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">◎</div>
+
+                    <div>
+                        <h2>Profile Picture</h2>
+                        <p>Personalize your account appearance.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="image-profile">
+
+                    {% if user_profile.profile_image %}
+
+                        <img
+                            src="{{ user_profile.profile_image.url }}"
+                            alt="Current profile picture"
+                            class="profile-avatar"
+                        >
+
+                    {% else %}
+
+                        <img
+                            src="{% static 'images/avatars/chibi_avatar_1.png' %}"
+                            alt="Default profile picture"
+                            class="profile-avatar"
+                        >
+
+                    {% endif %}
+
+                    <div class="image-info">
+
+                        <h3>{{ user.get_full_name|default:user.username }}</h3>
+
+                        <p>InsureConnect Customer</p>
+
+                        <small>JPG · PNG · WEBP</small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- UPLOAD FORM -->
+                <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                    class="image-upload-form"
+                >
+
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="upload_image"
+                    >
+
+                    <label for="id_profile_image">
+                        Choose Profile Picture
+                    </label>
+
+                    {{ form.profile_image }}
+
+                    {% for error in form.profile_image.errors %}
+                        <p class="image-error">{{ error }}</p>
+                    {% endfor %}
+
+
+                    <div class="preview-container">
+
+                        <p id="previewLabel" style="display:none;">
+                            Selected image preview
+                        </p>
+
+                        <img
+                            id="selectedPreview"
+                            alt="Selected image preview"
+                            style="display:none;"
+                        >
+
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary">
+                        Upload Picture
+                    </button>
+
+                </form>
+
+
+                <!-- REMOVE IMAGE -->
+                {% if user_profile.profile_image %}
+
+                    <form
+                        method="POST"
+                        onsubmit="return confirm('Are you sure you want to remove your profile picture?');"
+                    >
+
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="action"
+                            value="delete"
+                        >
+
+                        <button type="submit" class="btn btn-outline">
+                            Remove Picture
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- ACCOUNT STATUS -->
+            <section class="profile-card status-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">✓</div>
+
+                    <div>
+                        <h2>Account Status</h2>
+                        <p>Your account information.</p>
+                    </div>
+
+                </div>
+
+                <div class="status-item">
+
+                    <div>
+                        <strong>Account</strong>
+                        <small>Current login status</small>
+                    </div>
+
+                    <span class="status-active">Active</span>
+
+                </div>
+
+                <div class="status-item">
+
+                    <div>
+                        <strong>Username</strong>
+                        <small>{{ user.username }}</small>
+                    </div>
+
+                    <span class="status-icon">✓</span>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN -->
+        <div class="profile-right">
+
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="profile-card account-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">▤</div>
+
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Update your personal account details.</p>
+                    </div>
+
+                </div>
+
+
+                <form method="POST" class="account-form">
+
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="update_account"
+                    >
+
+
+                    <!-- USERNAME -->
+                    <div class="form-group">
+
+                        <label>Username</label>
+
+                        <input
+                            type="text"
+                            value="{{ user.username }}"
+                            readonly
+                            class="readonly-input"
+                        >
+
+                        <small>Your username cannot be changed here.</small>
+
+                    </div>
+
+
+                    <!-- FIRST NAME -->
+                    <div class="form-group">
+
+                        <label for="id_first_name">
+                            First Name
+                        </label>
+
+                        {{ account_form.first_name }}
+
+                        {% for error in account_form.first_name.errors %}
+                            <p class="image-error">{{ error }}</p>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- LAST NAME -->
+                    <div class="form-group">
+
+                        <label for="id_last_name">
+                            Last Name
+                        </label>
+
+                        {{ account_form.last_name }}
+
+                        {% for error in account_form.last_name.errors %}
+                            <p class="image-error">{{ error }}</p>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="form-group">
+
+                        <label>Email Address</label>
+
+                        <input
+                            type="email"
+                            value="{{ user.email }}"
+                            readonly
+                            class="readonly-input"
+                        >
+
+                        <small>Your registered email address.</small>
+
+                    </div>
+
+
+                    <!-- SAVE BUTTONS -->
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn btn-primary">
+                            Save Changes →
+                        </button>
+
+                        <a href="/profile/" class="btn btn-outline">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- SECURITY CARD -->
+            <section class="profile-card security-card">
+
+                <div class="security-icon">♢</div>
+
+                <div>
+                    <h3>Your Security Matters</h3>
+
+                    <p>
+                        Keep your account credentials private.
+                        Never share your password, OTP or banking PIN
+                        with anyone.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- QUICK LINKS -->
+            <section class="profile-card quick-links">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">↗</div>
+
+                    <div>
+                        <h2>Explore InsureConnect</h2>
+                        <p>Continue exploring our insurance portal.</p>
+                    </div>
+
+                </div>
+
+                <a href="/learn/" class="quick-link">
+                    <span>Learn About Insurance</span>
+                    <strong>→</strong>
+                </a>
+
+                <a href="/dashboard/" class="quick-link">
+                    <span>Explore Insurance Schemes</span>
+                    <strong>→</strong>
+                </a>
+
+                <a href="/updates/" class="quick-link">
+                    <span>Latest Insurance Updates</span>
+                    <strong>→</strong>
+                </a>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="portal-footer">
+
+    <p>InsureConnect — Insurance Information Portal</p>
+
+    <p>
+        Verify policy details with the relevant insurer
+        before making insurance decisions.
+    </p>
+
+</footer>
+
+
+<!-- IMAGE PREVIEW SCRIPT -->
+<script>
+
+const imageInput = document.getElementById("id_profile_image");
+
+const selectedPreview = document.getElementById("selectedPreview");
+
+const previewLabel = document.getElementById("previewLabel");
+
+
+if (imageInput && selectedPreview) {
+
+    imageInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        selectedPreview.style.display = "none";
+
+        if (previewLabel) {
+            previewLabel.style.display = "none";
+        }
+
+        if (!file) return;
+
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+
+        if (!allowedTypes.includes(file.type)) {
+
+            alert("Only JPG, PNG and WEBP images are allowed.");
+
+            this.value = "";
+
+            return;
+        }
+
+
+        if (file.size > 2 * 1024 * 1024) {
+
+            alert("Image size must not exceed 2 MB.");
+
+            this.value = "";
+
+            return;
+        }
+
+
+        const imageURL = URL.createObjectURL(file);
+
+
+        selectedPreview.onload = function () {
+
+            URL.revokeObjectURL(imageURL);
+
+        };
+
+
+        selectedPreview.onerror = function () {
+
+            URL.revokeObjectURL(imageURL);
+
+            selectedPreview.style.display = "none";
+
+            alert("Unable to preview this image.");
+
+            imageInput.value = "";
+
+        };
+
+
+        selectedPreview.src = imageURL;
+
+        selectedPreview.style.display = "block";
+
+        if (previewLabel) {
+            previewLabel.style.display = "block";
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

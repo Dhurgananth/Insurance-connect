@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category_name }} | InsureConnect</title>
+    <link rel="stylesheet" href="{% static 'css/portal-pages.css' %}">
+</head>
+<body>
+
+<header class="portal-header">
+    <div class="header-inner">
+        <a class="brand" href="/dashboard/">
+            InsureConnect
+            <small>Insurance Information and Awareness Portal</small>
+        </a>
+        <nav class="portal-nav">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/learn/">Learn</a>
+            <a href="/updates/">Updates</a>
+            <a href="/profile/">My Profile</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-container">
+    <div class="breadcrumb">
+        <a href="/dashboard/">Home</a> /
+        <a href="/learn/">Learn Insurance</a> /
+        {{ category_name }}
+    </div>
+
+    <section class="page-heading">
+        <h1>{{ category_name }}</h1>
+        <p>
+            Understand the purpose, common features, and important considerations
+            for this type of insurance.
+        </p>
+    </section>
+
+    {% if category == "health" %}
+        <section class="panel">
+            <h2>About Health Insurance</h2>
+            <p>
+                Health insurance can help cover eligible medical expenses according
+                to the policy terms.
+            </p>
+            <h3>What to check</h3>
+            <ul class="content-list">
+                <li>Sum insured and coverage limits.</li>
+                <li>Waiting periods and pre-existing condition terms.</li>
+                <li>Network hospitals and cashless claim conditions.</li>
+                <li>Co-payments, deductibles, exclusions, and sub-limits.</li>
+                <li>Claim procedures and renewal conditions.</li>
+            </ul>
+        </section>
+
+    {% elif category == "life" %}
+        <section class="panel">
+            <h2>About Life Insurance</h2>
+            <p>
+                Life insurance provides benefits defined by the contract, often
+                including a death benefit for eligible beneficiaries.
+            </p>
+            <h3>What to check</h3>
+            <ul class="content-list">
+                <li>Who is insured and who receives the benefit.</li>
+                <li>Policy term, premium, and sum assured.</li>
+                <li>Exclusions, disclosures, and policy conditions.</li>
+                <li>Whether the product is term, savings-linked, or another type.</li>
+                <li>Applicable surrender and maturity conditions.</li>
+            </ul>
+        </section>
+
+    {% elif category == "vehicle" %}
+        <section class="panel">
+            <h2>About Vehicle Insurance</h2>
+            <p>
+                Motor insurance may cover third-party liabilities and, where
+                selected, damage to the insured vehicle, subject to the policy.
+            </p>
+            <h3>What to check</h3>
+            <ul class="content-list">
+                <li>Required third-party cover and policy validity.</li>
+                <li>Own-damage cover and applicable exclusions.</li>
+                <li>Deductibles, add-ons, and insured declared value where relevant.</li>
+                <li>Accident reporting and claim documentation.</li>
+                <li>Renewal dates and the no-claim bonus conditions, if applicable.</li>
+            </ul>
+        </section>
+
+    {% elif category == "agriculture" %}
+        <section class="panel">
+            <h2>About Agriculture Insurance</h2>
+            <p>
+                Agriculture insurance products may protect against specified crop
+                losses or other covered agricultural risks. Eligibility and coverage
+                depend on the product and applicable scheme rules.
+            </p>
+            <h3>What to check</h3>
+            <ul class="content-list">
+                <li>Eligible crops, locations, and farming seasons.</li>
+                <li>Covered risks and exclusions.</li>
+                <li>Application deadlines and required land or cultivation records.</li>
+                <li>Premium contribution and claim assessment rules.</li>
+                <li>Current scheme guidelines from official sources.</li>
+            </ul>
+        </section>
+
+    {% elif category == "property" %}
+        <section class="panel">
+            <h2>About Property Insurance</h2>
+            <p>
+                Property insurance can cover specified damage to a home, building,
+                or belongings, depending on the selected policy.
+            </p>
+            <h3>What to check</h3>
+            <ul class="content-list">
+                <li>Which building, contents, or assets are insured.</li>
+                <li>Covered events, exclusions, and coverage limits.</li>
+                <li>Valuation method and deductible.</li>
+                <li>Documentation needed for a damage claim.</li>
+                <li>Any maintenance or security conditions in the policy.</li>
+            </ul>
+        </section>
+
+    {% elif category == "travel" %}
+        <section class="panel">
+            <h2>About Travel Insurance</h2>
+            <p>
+                Travel insurance may cover eligible travel-related events such as
+                certain medical emergencies, cancellations, or baggage losses.
+                Coverage varies by plan.
+            </p>
+            <h3>What to check</h3>
+            <ul class="content-list">
+                <li>Destination, trip dates, and traveller eligibility.</li>
+                <li>Emergency medical limits and exclusions.</li>
+                <li>Trip cancellation and interruption conditions.</li>
+                <li>Baggage and travel-delay benefits, if included.</li>
+                <li>Emergency contact details and claim deadlines.</li>
+            </ul>
+        </section>
+
+    {% else %}
+        <section class="panel">
+            <h2>Category Not Found</h2>
+            <p>Please return to the dashboard and select a valid insurance category.</p>
+        </section>
+    {% endif %}
+
+    <section class="panel">
+        <h2>Before You Choose a Policy</h2>
+        <ul class="content-list">
+            <li>Read the complete policy wording and benefit schedule.</li>
+            <li>Compare coverage, exclusions, limits, and total cost.</li>
+            <li>Confirm the insurer and intermediary through official sources.</li>
+            <li>Keep your policy documents and payment receipts safely.</li>
+        </ul>
+        <a class="btn" href="/learn/">Explore Learning Modules</a>
+        <a class="btn btn-secondary" href="/dashboard/">Back to Dashboard</a>
+    </section>
+</main>
+
+<footer class="portal-footer">
+    <p>InsureConnect — Insurance Information Portal</p>
+    <p>Coverage depends on the actual policy terms and conditions.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Applications | InsureConnect</title>
+  <link rel="stylesheet" href="{% static 'css/my_applications.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">IC</span> InsureConnect</a>
+  <nav><a href="{% url 'dashboard' %}">Dashboard</a><a class="active" href="{% url 'my_applications' %}">My Applications</a><a href="{% url 'profile' %}">Profile</a></nav>
+</header>
+<main class="page">
+  <section class="page-heading">
+    <div><p class="eyebrow">YOUR INSURANCE JOURNEY</p><h1>My Applications</h1><p class="muted">Track your scheme applications and stay updated on every status change.</p></div>
+    <a class="button button-light" href="{% url 'dashboard' %}">Back to dashboard</a>
+  </section>
+
+  {% if messages %}{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}{% endif %}
+
+  {% if applications %}
+    <div class="application-list">
+      {% for application in applications %}
+      <article class="application-card">
+        <div class="card-top">
+          <div><p class="eyebrow">APPLICATION {{ forloop.counter|stringformat:"02d" }}</p><h2>{{ application.scheme_name }}</h2><p class="muted">Reference: <strong>{{ application.application_id|default:"Pending ID" }}</strong></p></div>
+          <span class="status status-{{ application.status }}">{{ application.get_status_display }}</span>
+        </div>
+        <div class="details-grid">
+          <div><span>Submitted on</span><strong>{{ application.applied_at|date:"d M Y, h:i A" }}</strong></div>
+          <div><span>Last updated</span><strong>{{ application.updated_at|date:"d M Y, h:i A" }}</strong></div>
+          <div><span>Approval date</span><strong>{{ application.approval_date|date:"d M Y"|default:"—" }}</strong></div>
+          <div><span>Benefit received</span><strong>{{ application.benefit_received_date|date:"d M Y"|default:"—" }}</strong></div>
+        </div>
+        {% if application.admin_notes %}<div class="admin-note"><strong>Latest note from administrator</strong><p>{{ application.admin_notes|linebreaksbr }}</p></div>{% endif %}
+        <details class="history">
+          <summary>View application history</summary>
+          {% with history=application.status_history.all %}
+            {% if history %}
+              <ol class="timeline">
+                {% for item in history %}
+                <li><span class="timeline-dot"></span><div><strong>{{ item.get_new_status_display }}</strong><time>{{ item.changed_at|date:"d M Y, h:i A" }}</time>{% if item.note %}<p>{{ item.note|linebreaksbr }}</p>{% endif %}{% if item.changed_by %}<small>Updated by {{ item.changed_by.get_full_name|default:item.changed_by.username }}</small>{% endif %}</div></li>
+                {% endfor %}
+              </ol>
+            {% else %}<p class="muted">No status history is available yet.</p>{% endif %}
+          {% endwith %}
+        </details>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <section class="empty-state"><div class="empty-icon">▤</div><h2>No applications yet</h2><p class="muted">When you apply for an insurance scheme, its progress will appear here.</p><a class="button" href="{% url 'dashboard' %}">Explore schemes</a></section>
+  {% endif %}
+</main>
+<footer class="footer">© {% now "Y" %} InsureConnect. Your coverage journey, made clearer.</footer>
+</body>
+</html>

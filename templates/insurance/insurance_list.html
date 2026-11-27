@@ -1,0 +1,294 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10251d">
+    <title>Manage Insurance Schemes | InsureConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/insurance_schemes.css' %}?v=1">
+</head>
+<body>
+
+<div class="page-container">
+
+    <!-- NAVIGATION -->
+    <header class="topbar">
+        <a href="{% url 'dashboard' %}" class="brand">
+            <span class="brand-symbol">i<span>.</span></span>
+            <span class="brand-name">
+                <strong>InsureConnect</strong>
+                <small>INSURANCE, MADE CLEAR</small>
+            </span>
+        </a>
+
+        <nav class="top-nav">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'insurance_list' %}" class="active">Insurance schemes</a>
+            <a href="/profile/">Profile</a>
+        </nav>
+
+        <a href="{% url 'dashboard' %}" class="nav-back">← Dashboard</a>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="hero-banner">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-eyebrow">INSURECONNECT / ADMINISTRATION</span>
+            <h1>Insurance schemes,<br><em>made simple.</em></h1>
+            <p>
+                A central place to organize, review and manage
+                insurance information for your users.
+            </p>
+
+            <a href="{% url 'insurance_create' %}" class="hero-button">
+                + Add a new scheme
+            </a>
+        </div>
+
+        <div class="hero-side-label">
+            <span>01</span>
+            <span>SCHEME MANAGEMENT</span>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- PAGE INTRO -->
+        <section class="page-intro">
+            <div>
+                <span class="section-label">YOUR ADMIN WORKSPACE</span>
+                <h2>Manage your <em>schemes.</em></h2>
+                <p>
+                    Review available policies, organize categories
+                    and keep insurance information up to date.
+                </p>
+            </div>
+
+            <a href="{% url 'insurance_create' %}" class="primary-button">
+                <span>+</span> Add Scheme
+            </a>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">TOTAL SCHEMES</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+                <strong class="stat-number">{{ schemes|length }}</strong>
+                <span class="stat-description">Schemes in your directory</span>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">SELECTED CATEGORY</span>
+                    <span class="stat-icon">◈</span>
+                </div>
+                <strong class="stat-category">
+                    {{ selected_category|default:"All categories" }}
+                </strong>
+                <span class="stat-description">Current filter selection</span>
+            </article>
+
+            <article class="stat-card stat-highlight">
+                <div class="stat-top">
+                    <span class="stat-label">MANAGEMENT STATUS</span>
+                    <span class="status-dot"></span>
+                </div>
+                <strong class="stat-category">Active workspace</strong>
+                <span class="stat-description">Insurance directory management</span>
+            </article>
+
+        </section>
+
+        <!-- SCHEME DIRECTORY -->
+        <section class="content-card">
+
+            <div class="directory-heading">
+                <div>
+                    <span class="section-label">INSURANCE DATABASE</span>
+                    <h2>Scheme directory</h2>
+                    <p>Search, filter and manage your available insurance schemes.</p>
+                </div>
+
+                <span class="directory-count">
+                    {{ schemes|length }} RECORDS
+                </span>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <form method="get" class="filter-form">
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="search"
+                        name="q"
+                        value="{{ query|default:'' }}"
+                        placeholder="Search scheme, provider or description..."
+                        aria-label="Search insurance schemes"
+                    >
+                </div>
+
+                <select name="category" aria-label="Filter by category">
+                    <option value="">All categories</option>
+                    <option value="health" {% if selected_category == "health" %}selected{% endif %}>Health</option>
+                    <option value="life" {% if selected_category == "life" %}selected{% endif %}>Life</option>
+                    <option value="vehicle" {% if selected_category == "vehicle" %}selected{% endif %}>Vehicle</option>
+                    <option value="agriculture" {% if selected_category == "agriculture" %}selected{% endif %}>Agriculture</option>
+                    <option value="property" {% if selected_category == "property" %}selected{% endif %}>Property</option>
+                    <option value="travel" {% if selected_category == "travel" %}selected{% endif %}>Travel</option>
+                </select>
+
+                <button type="submit" class="primary-button search-button">
+                    Search
+                </button>
+
+                <a href="{% url 'insurance_list' %}" class="reset-button">
+                    Reset
+                </a>
+
+            </form>
+
+            <!-- DJANGO MESSAGES -->
+            {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                        <div class="message">
+                            <span>✓</span>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- TABLE -->
+            <div class="table-wrapper">
+                <table class="scheme-table">
+
+                    <thead>
+                        <tr>
+                            <th class="scheme-column">INSURANCE SCHEME</th>
+                            <th>CATEGORY</th>
+                            <th>PROVIDER</th>
+                            <th>COVERAGE</th>
+                            <th class="actions-column">ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for scheme in schemes %}
+                            <tr>
+                                <td class="scheme-info">
+                                    <div class="scheme-title">
+                                        <span class="scheme-symbol">✦</span>
+                                        <div>
+                                            <strong>{{ scheme.name }}</strong>
+                                            <small>
+                                                {{ scheme.description|truncatewords:12 }}
+                                            </small>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="category-badge category-{{ scheme.category|lower }}">
+                                        {{ scheme.get_category_display }}
+                                    </span>
+                                </td>
+
+                                <td class="provider-cell">
+                                    {{ scheme.provider }}
+                                </td>
+
+                                <td class="coverage-cell">
+                                    {{ scheme.coverage|default:"Not specified" }}
+                                </td>
+
+                                <td>
+                                    <div class="action-buttons">
+                                        <a
+                                            href="{% url 'insurance_update' scheme.pk %}"
+                                            class="action-edit"
+                                        >
+                                            Edit
+                                        </a>
+
+                                        <a
+                                            href="{% url 'insurance_delete' scheme.pk %}"
+                                            class="action-delete"
+                                        >
+                                            Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">
+                                    <div class="empty-state">
+                                        <span class="empty-icon">▤</span>
+                                        <h3>No schemes found</h3>
+                                        <p>
+                                            There are no insurance schemes matching
+                                            your current search or filter.
+                                        </p>
+                                        <a href="{% url 'insurance_create' %}" class="primary-button">
+                                            + Add your first scheme
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span>INSURECONNECT · SCHEME MANAGEMENT</span>
+                <span>{{ schemes|length }} SCHEME(S) DISPLAYED</span>
+            </div>
+
+        </section>
+
+        <!-- BOTTOM NOTE -->
+        <section class="bottom-note">
+            <span class="note-mark">i</span>
+            <div>
+                <strong>Keep your information accurate.</strong>
+                <p>
+                    Review scheme details and provider information regularly
+                    to help users make informed decisions.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="{% url 'dashboard' %}" class="footer-brand">
+            INSURECONNECT<span>.</span>
+        </a>
+        <p>Insurance information, organized with clarity.</p>
+        <span>© {% now "Y" %} InsureConnect</span>
+    </footer>
+
+</div>
+
+</body>
+</html>
