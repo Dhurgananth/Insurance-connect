@@ -8,27 +8,25 @@ User = get_user_model()
 class Command(BaseCommand):
     help = "Create a Django superuser if one does not exist"
 
-    def handle(self, *args, **options):
-        username = os.environ.get("DJANGO_SUPERUSER_USERNAME")
-        email = os.environ.get("DJANGO_SUPERUSER_EMAIL")
-        password = os.environ.get("DJANGO_SUPERUSER_PASSWORD")
+   def handle(self, *args, **options):
+    username = os.environ.get("DJANGO_SUPERUSER_USERNAME")
+    email = os.environ.get("DJANGO_SUPERUSER_EMAIL")
+    password = os.environ.get("DJANGO_SUPERUSER_PASSWORD")
 
-        if not username or not email or not password:
-            self.stdout.write("Superuser environment variables are missing.")
-            return
+    if not username or not email or not password:
+        self.stdout.write("Superuser variables are missing.")
+        return
 
-        user = User.objects.filter(username=username).first()
+    user = User.objects.filter(username=username).first()
 
-        if user:
-            user.is_staff = True
-            user.is_superuser = True
-            user.set_password(password)
-            user.save()
-            self.stdout.write(self.style.SUCCESS("Admin account updated."))
-        else:
-            User.objects.create_superuser(
-                username=username,
-                email=email,
-                password=password,
-            )
-            self.stdout.write(self.style.SUCCESS("Admin account created."))
+    if user:
+        self.stdout.write("Superuser already exists. No changes made.")
+        return
+
+    User.objects.create_superuser(
+        username=username,
+        email=email,
+        password=password,
+    )
+
+    self.stdout.write(self.style.SUCCESS("Superuser created successfully."))
